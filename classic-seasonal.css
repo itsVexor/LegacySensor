@@ -1,0 +1,47 @@
+/* Seasonal homepage only. Keep the original seasonal artwork across the whole hero. */
+html.ls-on.ls-site .hero {
+  background: #210c26;
+  padding-bottom: 30px;
+}
+html.ls-on.ls-site .hero::before {
+  background-image: linear-gradient(90deg, rgba(15,8,24,.25), rgba(15,8,24,.12)), var(--ls-bg-land);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 1;
+}
+html.ls-on.ls-site .hero-diag { display: block; height: 45px; }
+html.ls-on.ls-site .hero-inner {
+  box-sizing: border-box;
+  max-width: 1240px;
+  grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr);
+  gap: clamp(32px,4vw,60px);
+  padding: 132px clamp(36px,4vw,58px) 64px;
+}
+html.ls-on.ls-site .hero-tagbar { color: #ffde21; }
+html.ls-on.ls-site .hero p {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.8);
+  max-width: 490px;
+}
+html.ls-on.ls-site .hero h1 { font-size: clamp(40px,4.6vw,66px); }
+html.ls-on.ls-site .hero-shot-wrap { min-width: 0; width: 100%; max-width: 580px; justify-self: center; }
+html.ls-on.ls-site .hero-mini-two { top: auto; }
+html.ls-on.ls-site .hero-mini-one { right: -14px; bottom: -28px; height: 135px; }
+@media (max-width:1180px) {
+  html.ls-on.ls-site .hero-inner { padding-top: 132px; padding-bottom: 64px; }
+}
+@media (max-width:780px) {
+  html.ls-on.ls-site .hero::before {
+    background-image: linear-gradient(180deg,rgba(15,8,24,.24),rgba(15,8,24,.18)),var(--ls-bg-port);
+  }
+  html.ls-on.ls-site .hero-inner { grid-template-columns: minmax(0,1fr); gap: 48px; padding: 100px 24px 48px; }
+  html.ls-on.ls-site .hero h1 { font-size: clamp(34px,8.5vw,58px); }
+  html.ls-on.ls-site .hero-shot-wrap { width:100%; }
+  html.ls-on.ls-site .hero-mini-one, html.ls-on.ls-site .hero-mini-two { display:none; }
+}
+
+@media(min-width:781px){html.ls-on.ls-site .hero-shot-wrap{margin-top:70px}}
+@media(max-width:780px){html.ls-on.ls-site .hero-diag{height:25px}html.ls-on.ls-site .hero-shot-wrap{margin-top:0}}
